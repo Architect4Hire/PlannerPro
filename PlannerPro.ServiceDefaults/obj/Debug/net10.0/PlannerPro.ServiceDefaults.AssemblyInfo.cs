@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PlannerPro.ServiceDefaults")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+38e8bb7213bb1efc068b87df2c50855c3d510131")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+973a6f7957472dad7d9b35fde1fbeb5d24a6fb98")]
 [assembly: System.Reflection.AssemblyProductAttribute("PlannerPro.ServiceDefaults")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PlannerPro.ServiceDefaults")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

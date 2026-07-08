@@ -141,3 +141,4 @@ C:\architect4hire\PlannerPro\PlannerPro.AppHost\obj\Debug\net10.0\refint\Planner
 C:\architect4hire\PlannerPro\PlannerPro.AppHost\obj\Debug\net10.0\PlannerPro.AppHost.pdb
 C:\architect4hire\PlannerPro\PlannerPro.AppHost\obj\Debug\net10.0\PlannerPro.AppHost.genruntimeconfig.cache
 C:\architect4hire\PlannerPro\PlannerPro.AppHost\obj\Debug\net10.0\ref\PlannerPro.AppHost.dll
+C:\architect4hire\PlannerPro\PlannerPro.AppHost\obj\Debug\net10.0\PlannerPro.AppHost.sourcelink.json
