@@ -172,6 +172,19 @@
     color: var(--text-faint);
   }
 
+  .task-prio {
+    flex: none;
+    padding: 2px 3px;
+    font-size: 12px;
+    width: 38px;
+    text-align: center;
+    color: var(--text-faint);
+
+    &.prio-low { color: var(--st-inprogress); border-color: var(--accent-dim); }
+    &.prio-medium { color: var(--warn); border-color: rgba(245, 165, 36, 0.4); }
+    &.prio-high { color: var(--danger); border-color: rgba(242, 85, 90, 0.5); }
+  }
+
   .task-pts {
     flex: none;
     padding: 2px 4px;

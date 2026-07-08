@@ -71,6 +71,18 @@
         }
 
         <select
+          class="task-prio"
+          [class]="'prio-' + (task.priority ?? 'none').toLowerCase()"
+          (change)="changePriority(task, $any($event.target).value)"
+          title="Priority"
+        >
+          <option value="" [selected]="!task.priority">–</option>
+          @for (p of priorities; track p) {
+            <option [value]="p" [selected]="p === task.priority">{{ priorityAbbr[p] }}</option>
+          }
+        </select>
+
+        <select
           class="task-pts"
           [class.warn]="task.points > warnAbove"
           (change)="changePoints(task, $any($event.target).value)"

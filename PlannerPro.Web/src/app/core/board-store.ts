@@ -74,6 +74,14 @@ export class BoardStore {
     await this.send(() => this.http.patch(`/api/tasks/${task.id}`, patch));
   }
 
+  async setPriority(projectId: number, task: TaskItem, priority: TaskPriority | null): Promise<void> {
+    this.patchColumn(projectId, (c) => ({
+      ...c,
+      tasks: c.tasks.map((t) => (t.id === task.id ? { ...t, priority } : t)),
+    }));
+    await this.send(() => this.http.patch(`/api/tasks/${task.id}/priority`, { priority }));
+  }
+
   async deleteTask(projectId: number, task: TaskItem): Promise<void> {
     this.patchColumn(projectId, (c) => ({
       ...c,

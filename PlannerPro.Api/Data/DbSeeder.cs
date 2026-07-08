@@ -44,78 +44,98 @@ public static class DbSeeder
         if (await db.SprintGoals.AnyAsync()) return;
 
         var projects = await db.Projects.OrderBy(p => p.SortOrder).ToListAsync();
-        var firstSprints = await db.Sprints.OrderBy(s => s.Number).Take(3).ToListAsync();
-        if (projects.Count < 3 || firstSprints.Count < 3) return;
+        var sprints = await db.Sprints.OrderBy(s => s.Number).Take(3).ToListAsync();
+        if (projects.Count < 3 || sprints.Count < 3) return;
 
         var bySlug = projects.ToDictionary(p => p.Slug);
-
-        // Placeholder goals per project for the first three sprints, and a few
-        // starter tasks on Sprint 1 so the board and effort view have content.
-        var plan = new Dictionary<string, (string s1, string s2, string s3, (string label, EffortPoints pts)[] s1Tasks)>
-        {
-            ["buddynetworks"] = (
-                "Finish final QA pass across all six sites",
-                "Cut over to maintenance: monitoring + content-ops runbook",
-                "First maintenance cycle: triage and incremental fixes",
-                new[]
-                {
-                    ("Regression sweep: signup + billing on all 6 domains", EffortPoints.P5),
-                    ("Verify uptime + error alerting wired for each site", EffortPoints.P3),
-                    ("Write content-ops runbook", EffortPoints.P2),
-                }),
-            ["bawdyrooster"] = (
-                "Stand up project skeleton and core domain model",
-                "Auth + user profile vertical slice",
-                "Post / feed MVP",
-                new[]
-                {
-                    ("Scaffold solution + CI", EffortPoints.P3),
-                    ("Define core domain model", EffortPoints.P5),
-                    ("Spike: realtime feed approach", EffortPoints.P8),
-                }),
-            ["roosters"] = (
-                "Product definition + geolocation matching spike",
-                "Account and profile foundation",
-                "Nearby grid MVP",
-                new[]
-                {
-                    ("Write product one-pager + scope Winter 2027 launch", EffortPoints.P3),
-                    ("Spike: geospatial proximity queries", EffortPoints.P8),
-                    ("Evaluate media/CDN options", EffortPoints.P3),
-                }),
-        };
-
         var now = DateTimeOffset.UtcNow;
-        foreach (var (slug, texts) in plan)
-        {
-            var project = bySlug[slug];
 
-            var s1Goal = new SprintGoal
+        void AddGoal(string slug, int sprintIdx, string goalText, GoalStatus status,
+            (string label, EffortPoints pts, TaskPriority? prio, bool done)[] tasks)
+        {
+            var goal = new SprintGoal
             {
-                SprintId = firstSprints[0].Id,
-                ProjectId = project.Id,
-                GoalText = texts.s1,
-                Status = GoalStatus.NotStarted,
+                SprintId = sprints[sprintIdx].Id,
+                ProjectId = bySlug[slug].Id,
+                GoalText = goalText,
+                Status = status,
             };
             var order = 0;
-            foreach (var (label, pts) in texts.s1Tasks)
+            foreach (var (label, pts, prio, done) in tasks)
             {
-                s1Goal.Tasks.Add(new PlannerTask
+                goal.Tasks.Add(new PlannerTask
                 {
                     Label = label,
                     Points = pts,
+                    Priority = prio,
+                    IsDone = done,
+                    CompletedAt = done ? now : null,
                     SortOrder = order++,
                     CreatedAt = now,
                 });
             }
-
-            db.SprintGoals.Add(s1Goal);
-            db.SprintGoals.Add(new SprintGoal { SprintId = firstSprints[1].Id, ProjectId = project.Id, GoalText = texts.s2 });
-            db.SprintGoals.Add(new SprintGoal { SprintId = firstSprints[2].Id, ProjectId = project.Id, GoalText = texts.s3 });
+            db.SprintGoals.Add(goal);
         }
 
+        var H = (TaskPriority?)TaskPriority.High;
+        var M = (TaskPriority?)TaskPriority.Medium;
+        var _ = (TaskPriority?)null;
+
+        // Sprint 1 — healthy (~22 pts total): launch wind-down + kickoffs.
+        AddGoal("buddynetworks", 0, "Finish final QA pass across all six sites", GoalStatus.InProgress, new[]
+        {
+            ("Regression sweep: signup + billing on all 6 domains", EffortPoints.P5, H, true),
+            ("Verify uptime + error alerting wired for each site", EffortPoints.P3, M, false),
+        });
+        AddGoal("bawdyrooster", 0, "Stand up project skeleton and core domain model", GoalStatus.InProgress, new[]
+        {
+            ("Scaffold solution + CI", EffortPoints.P3, _, true),
+            ("Define core domain model", EffortPoints.P5, H, false),
+        });
+        AddGoal("roosters", 0, "Product definition + geolocation matching spike", GoalStatus.NotStarted, new[]
+        {
+            ("Write product one-pager + scope Winter 2027 launch", EffortPoints.P3, M, false),
+            ("Spike: geospatial proximity queries", EffortPoints.P3, _, false),
+        });
+
+        // Sprint 2 — OVERLOADED (~39 pts): two projects want heavy focus at once.
+        AddGoal("buddynetworks", 1, "Cut over to maintenance: monitoring + content-ops runbook", GoalStatus.InProgress, new[]
+        {
+            ("Wire uptime + error alerting dashboards", EffortPoints.P5, M, false),
+            ("Write content-ops runbook", EffortPoints.P3, _, false),
+            ("Incident dry-run across sites", EffortPoints.P5, _, false),
+        });
+        AddGoal("bawdyrooster", 1, "Auth + user profile vertical slice", GoalStatus.AtRisk, new[]
+        {
+            ("Identity + login/registration", EffortPoints.P5, H, false),
+            ("Profile CRUD + avatar upload", EffortPoints.P5, M, false),
+            ("Spike: realtime feed approach", EffortPoints.P8, H, false),
+        });
+        AddGoal("roosters", 1, "Account and profile foundation", GoalStatus.NotStarted, new[]
+        {
+            ("Account model + auth", EffortPoints.P5, M, false),
+            ("Profile + media upload", EffortPoints.P3, _, false),
+        });
+
+        // Sprint 3 — healthy again (~21 pts): steady MVP progress.
+        AddGoal("buddynetworks", 2, "First maintenance cycle: triage and incremental fixes", GoalStatus.NotStarted, new[]
+        {
+            ("Triage backlog + prioritize", EffortPoints.P2, _, false),
+            ("Ship two incremental fixes", EffortPoints.P3, _, false),
+        });
+        AddGoal("bawdyrooster", 2, "Post / feed MVP", GoalStatus.NotStarted, new[]
+        {
+            ("Post composer", EffortPoints.P5, M, false),
+            ("Feed render + pagination", EffortPoints.P3, _, false),
+        });
+        AddGoal("roosters", 2, "Nearby grid MVP", GoalStatus.NotStarted, new[]
+        {
+            ("Nearby grid UI", EffortPoints.P5, M, false),
+            ("Proximity query wired end-to-end", EffortPoints.P3, _, false),
+        });
+
         await db.SaveChangesAsync();
-        logger.LogInformation("Seeded placeholder goals for the first 3 sprints across 3 projects.");
+        logger.LogInformation("Seeded goals + tasks for the first 3 sprints across 3 projects.");
     }
 
     private static async Task SeedSingleUserAsync(IServiceProvider services, IConfiguration config, ILogger logger)

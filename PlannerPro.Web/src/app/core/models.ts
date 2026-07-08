@@ -9,6 +9,15 @@ export const TASK_POINT_WARN = 8;
 
 export const GOAL_STATUSES: GoalStatus[] = ['NotStarted', 'InProgress', 'AtRisk', 'Done', 'Deferred'];
 
+export const TASK_PRIORITIES: TaskPriority[] = ['Low', 'Medium', 'High'];
+
+/** Single-letter badge for compact task rows. */
+export const PRIORITY_ABBR: Record<TaskPriority, string> = {
+  Low: 'L',
+  Medium: 'M',
+  High: 'H',
+};
+
 export const STATUS_LABEL: Record<GoalStatus, string> = {
   NotStarted: 'Not started',
   InProgress: 'In progress',

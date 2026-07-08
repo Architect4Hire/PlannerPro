@@ -48,4 +48,6 @@ public record TimelineDto(int OverloadThreshold, List<ProjectDto> Projects, List
 // --- write payloads ---
 public record UpsertGoalRequest(string GoalText, GoalStatus Status);
 public record CreateTaskRequest(string Label, int Points, TaskPriority? Priority);
-public record UpdateTaskRequest(string? Label, bool? IsDone, int? Points, TaskPriority? Priority, int? SortOrder);
+public record UpdateTaskRequest(string? Label, bool? IsDone, int? Points, int? SortOrder);
+// Dedicated so null can mean "clear priority" (unambiguous vs. a partial update).
+public record SetPriorityRequest(TaskPriority? Priority);

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PlannerPro.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+38e8bb7213bb1efc068b87df2c50855c3d510131")]
 [assembly: System.Reflection.AssemblyProductAttribute("PlannerPro.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PlannerPro.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

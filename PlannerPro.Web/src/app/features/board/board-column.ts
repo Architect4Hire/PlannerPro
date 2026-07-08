@@ -5,9 +5,12 @@ import {
   FIBONACCI_POINTS,
   GOAL_STATUSES,
   GoalStatus,
+  PRIORITY_ABBR,
   STATUS_LABEL,
   TASK_POINT_WARN,
+  TASK_PRIORITIES,
   TaskItem,
+  TaskPriority,
 } from '../../core/models';
 
 @Component({
@@ -23,6 +26,8 @@ export class BoardColumnComponent {
   readonly statusLabel = STATUS_LABEL;
   readonly pointOptions = FIBONACCI_POINTS;
   readonly warnAbove = TASK_POINT_WARN;
+  readonly priorities = TASK_PRIORITIES;
+  readonly priorityAbbr = PRIORITY_ABBR;
 
   readonly hasGoal = computed(() => !!this.column().goalText);
   readonly completed = computed(() => this.column().tasks.filter((t) => t.isDone).length);
@@ -84,6 +89,11 @@ export class BoardColumnComponent {
 
   changePoints(task: TaskItem, points: number) {
     this.store.updateTask(this.column().projectId, task, { points: +points });
+  }
+
+  changePriority(task: TaskItem, value: string) {
+    const priority = value ? (value as TaskPriority) : null;
+    this.store.setPriority(this.column().projectId, task, priority);
   }
 
   remove(task: TaskItem) {

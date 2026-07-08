@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.EntityFrameworkCore;
 using PlannerPro.Api.Data;
 using PlannerPro.Api.Domain;
@@ -13,8 +14,11 @@ public static class PlannerEndpoints
 
     public static IEndpointRouteBuilder MapPlannerApi(this IEndpointRouteBuilder app)
     {
-        // Single-user tool: everything under /api/planner requires the auth cookie.
-        var api = app.MapGroup("/api").RequireAuthorization();
+        // Single-user tool: everything here requires the auth cookie, and every
+        // mutation (non-GET) must carry a valid antiforgery token.
+        var api = app.MapGroup("/api")
+            .RequireAuthorization()
+            .AddEndpointFilter(AntiforgeryFilter);
 
         // --- Sprints ---
         api.MapGet("/sprints", async (PlannerDbContext db) =>
@@ -181,7 +185,6 @@ public static class PlannerEndpoints
                     return Results.BadRequest($"Points must be one of {string.Join(", ", ValidPoints)}.");
                 task.Points = (EffortPoints)pts;
             }
-            if (req.Priority is not null) task.Priority = req.Priority;
             if (req.SortOrder is int so) task.SortOrder = so;
             if (req.IsDone is bool done)
             {
@@ -189,6 +192,15 @@ public static class PlannerEndpoints
                 task.CompletedAt = done ? DateTimeOffset.UtcNow : null;
             }
 
+            await db.SaveChangesAsync();
+            return Results.Ok(new TaskDto(task.Id, task.Label, task.IsDone, (int)task.Points, task.Priority, task.SortOrder));
+        });
+
+        api.MapPatch("/tasks/{taskId:int}/priority", async (int taskId, SetPriorityRequest req, PlannerDbContext db) =>
+        {
+            var task = await db.Tasks.FindAsync(taskId);
+            if (task is null) return Results.NotFound();
+            task.Priority = req.Priority; // null clears it
             await db.SaveChangesAsync();
             return Results.Ok(new TaskDto(task.Id, task.Label, task.IsDone, (int)task.Points, task.Priority, task.SortOrder));
         });
@@ -203,6 +215,27 @@ public static class PlannerEndpoints
         });
 
         return app;
+    }
+
+    /// <summary>Validates the antiforgery token on state-changing requests; GETs pass through.</summary>
+    private static async ValueTask<object?> AntiforgeryFilter(
+        EndpointFilterInvocationContext ctx, EndpointFilterDelegate next)
+    {
+        var http = ctx.HttpContext;
+        var method = http.Request.Method;
+        if (!HttpMethods.IsGet(method) && !HttpMethods.IsHead(method) && !HttpMethods.IsOptions(method))
+        {
+            var antiforgery = http.RequestServices.GetRequiredService<IAntiforgery>();
+            try
+            {
+                await antiforgery.ValidateRequestAsync(http);
+            }
+            catch (AntiforgeryValidationException)
+            {
+                return Results.Problem("Invalid or missing antiforgery token.", statusCode: StatusCodes.Status400BadRequest);
+            }
+        }
+        return await next(ctx);
     }
 
     /// <summary>Sprint containing today; else the next upcoming sprint; else the last.</summary>

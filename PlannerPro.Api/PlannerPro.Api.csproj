@@ -22,4 +22,24 @@
     <ProjectReference Include="..\PlannerPro.ServiceDefaults\PlannerPro.ServiceDefaults.csproj" />
   </ItemGroup>
 
+  <!-- Production: build the Angular app and stage it into wwwroot so the API
+       serves it as a single same-origin deployable. Runs on Release builds
+       (which is what `dotnet publish -c Release` uses). -->
+  <PropertyGroup>
+    <SpaRoot>..\PlannerPro.Web</SpaRoot>
+    <SpaDist>$(SpaRoot)\dist\PlannerPro.Web\browser</SpaDist>
+  </PropertyGroup>
+
+  <Target Name="BuildAngularSpa" BeforeTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <Message Importance="high" Text="Building Angular SPA for production…" />
+    <Exec WorkingDirectory="$(SpaRoot)" Command="npm ci" />
+    <Exec WorkingDirectory="$(SpaRoot)" Command="npm run build -- --configuration production" />
+    <ItemGroup>
+      <_SpaFiles Include="$(SpaDist)\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_SpaFiles)"
+          DestinationFiles="@(_SpaFiles->'$(MSBuildProjectDirectory)\wwwroot\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+
 </Project>

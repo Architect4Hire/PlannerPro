@@ -10,3 +10,4 @@ C:\architect4hire\PlannerPro\PlannerPro.ServiceDefaults\obj\Debug\net10.0\Planne
 C:\architect4hire\PlannerPro\PlannerPro.ServiceDefaults\obj\Debug\net10.0\refint\PlannerPro.ServiceDefaults.dll
 C:\architect4hire\PlannerPro\PlannerPro.ServiceDefaults\obj\Debug\net10.0\PlannerPro.ServiceDefaults.pdb
 C:\architect4hire\PlannerPro\PlannerPro.ServiceDefaults\obj\Debug\net10.0\ref\PlannerPro.ServiceDefaults.dll
+C:\architect4hire\PlannerPro\PlannerPro.ServiceDefaults\obj\Debug\net10.0\PlannerPro.ServiceDefaults.sourcelink.json

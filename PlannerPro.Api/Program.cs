@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -41,6 +42,16 @@ builder.Services
 
 builder.Services.AddAuthorization();
 
+// Antiforgery for the SPA: Angular reads the XSRF-TOKEN cookie and echoes it in
+// the X-XSRF-TOKEN header on mutations; the API validates it (see AntiforgeryFilter).
+builder.Services.AddAntiforgery(o =>
+{
+    o.HeaderName = "X-XSRF-TOKEN";
+    o.Cookie.Name = "PlannerPro.Antiforgery";
+    o.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    o.Cookie.SameSite = SameSiteMode.Strict;
+});
+
 builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
@@ -70,8 +81,34 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// In Production the API serves the built Angular app (same origin → the auth
+// cookie just works). In Development the Angular dev server + proxy handles this.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseDefaultFiles();
+    app.UseStaticFiles();
+}
+
 app.UseAuthentication();
 app.UseAuthorization();
+
+// Issue a JS-readable antiforgery token cookie on GETs so the SPA can echo it
+// back on state-changing requests.
+app.Use(async (context, next) =>
+{
+    if (HttpMethods.IsGet(context.Request.Method))
+    {
+        var antiforgery = context.RequestServices.GetRequiredService<IAntiforgery>();
+        var tokens = antiforgery.GetAndStoreTokens(context);
+        context.Response.Cookies.Append("XSRF-TOKEN", tokens.RequestToken!, new CookieOptions
+        {
+            HttpOnly = false,
+            Secure = true,
+            SameSite = SameSiteMode.Strict,
+        });
+    }
+    await next();
+});
 
 app.MapControllers();
 
@@ -106,6 +143,13 @@ app.MapGet("/api/ping", () => Results.Ok(new
     service = "PlannerPro.Api",
     utc = DateTimeOffset.UtcNow
 }));
+
+// SPA fallback (Production): any non-API route returns index.html so Angular's
+// client-side router can handle it.
+if (!app.Environment.IsDevelopment())
+{
+    app.MapFallbackToFile("index.html");
+}
 
 app.Run();
 
