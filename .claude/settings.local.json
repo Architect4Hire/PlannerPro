@@ -19,7 +19,10 @@
       "Bash(export MSYS_NO_PATHCONV=1)",
       "Bash(tasklist)",
       "Bash(taskkill //F //IM esbuild.exe)",
-      "Bash(npm install *)"
+      "Bash(npm install *)",
+      "Bash(curl -sk -o /dev/null -w '%{http_code}' https://localhost:7265/health)",
+      "Bash(curl -s -o /dev/null -w '%{http_code}' http://localhost:4200/)",
+      "Bash(echo \"api=$\\(curl -sk -o /dev/null -w '%{http_code}' https://localhost:7265/health 2>/dev/null\\) web=$\\(curl -s -o /dev/null -w '%{http_code}' http://localhost:4200/ 2>/dev/null\\)\")"
     ]
   }
 }

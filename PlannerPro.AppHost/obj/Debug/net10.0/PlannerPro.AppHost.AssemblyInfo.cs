@@ -23,7 +23,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PlannerPro.AppHost")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c1a4987ad2eb059392eaacc6ffed33769b7e0a05")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f120ac3d42f12cd0c7458327cd4e323ba3d723f8")]
 [assembly: System.Reflection.AssemblyProductAttribute("PlannerPro.AppHost")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PlannerPro.AppHost")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

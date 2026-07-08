@@ -48,7 +48,8 @@ builder.Services.AddAntiforgery(o =>
 {
     o.HeaderName = "X-XSRF-TOKEN";
     o.Cookie.Name = "PlannerPro.Antiforgery";
-    o.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    // Secure under https (production) without throwing on a plain-http request.
+    o.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
     o.Cookie.SameSite = SameSiteMode.Strict;
 });
 
@@ -92,18 +93,21 @@ if (!app.Environment.IsDevelopment())
 app.UseAuthentication();
 app.UseAuthorization();
 
-// Issue a JS-readable antiforgery token cookie on GETs so the SPA can echo it
-// back on state-changing requests.
+// Issue a JS-readable antiforgery token cookie on page/API GETs (not on every
+// static asset) so the SPA can echo it back on state-changing requests.
 app.Use(async (context, next) =>
 {
-    if (HttpMethods.IsGet(context.Request.Method))
+    var path = context.Request.Path.Value ?? string.Empty;
+    var isApi = context.Request.Path.StartsWithSegments("/api");
+    var isPage = !Path.HasExtension(path); // SPA routes and "/" have no extension
+    if (HttpMethods.IsGet(context.Request.Method) && (isApi || isPage))
     {
         var antiforgery = context.RequestServices.GetRequiredService<IAntiforgery>();
         var tokens = antiforgery.GetAndStoreTokens(context);
         context.Response.Cookies.Append("XSRF-TOKEN", tokens.RequestToken!, new CookieOptions
         {
             HttpOnly = false,
-            Secure = true,
+            Secure = context.Request.IsHttps,
             SameSite = SameSiteMode.Strict,
         });
     }

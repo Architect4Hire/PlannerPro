@@ -180,3 +180,12 @@ C:\architect4hire\PlannerPro\PlannerPro.Api\obj\Release\net10.0\refint\PlannerPr
 C:\architect4hire\PlannerPro\PlannerPro.Api\obj\Release\net10.0\PlannerPro.Api.pdb
 C:\architect4hire\PlannerPro\PlannerPro.Api\obj\Release\net10.0\PlannerPro.Api.genruntimeconfig.cache
 C:\architect4hire\PlannerPro\PlannerPro.Api\obj\Release\net10.0\ref\PlannerPro.Api.dll
+C:\architect4hire\PlannerPro\PlannerPro.Api\bin\Release\net10.0\PlannerPro.Api.staticwebassets.runtime.json
+C:\architect4hire\PlannerPro\PlannerPro.Api\obj\Release\net10.0\compressed\sqtv3cfkcv-{0}-hvnvj7ia5u-hvnvj7ia5u.gz
+C:\architect4hire\PlannerPro\PlannerPro.Api\obj\Release\net10.0\compressed\gxfoew4jfa-{0}-motwnysg3r-motwnysg3r.gz
+C:\architect4hire\PlannerPro\PlannerPro.Api\obj\Release\net10.0\compressed\rg6u9hu41d-{0}-487dxbqhg6-487dxbqhg6.gz
+C:\architect4hire\PlannerPro\PlannerPro.Api\obj\Release\net10.0\compressed\w75xore93f-{0}-z6ckso3v9t-z6ckso3v9t.gz
+C:\architect4hire\PlannerPro\PlannerPro.Api\obj\Release\net10.0\compressed\twbjsmnyi5-{0}-vagikyz9qx-vagikyz9qx.gz
+C:\architect4hire\PlannerPro\PlannerPro.Api\obj\Release\net10.0\compressed\jnkc462onf-{0}-a6p6oa32gu-a6p6oa32gu.gz
+C:\architect4hire\PlannerPro\PlannerPro.Api\obj\Release\net10.0\compressed\j67htkwiz1-{0}-ar3y1b2wgy-ar3y1b2wgy.gz
+C:\architect4hire\PlannerPro\PlannerPro.Api\obj\Release\net10.0\compressed\wdk7dfr928-{0}-wb9fhwjlnu-wb9fhwjlnu.gz

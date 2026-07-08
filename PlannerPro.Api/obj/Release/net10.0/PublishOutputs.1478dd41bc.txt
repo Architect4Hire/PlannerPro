@@ -1,14 +1,6 @@
 C:\architect4hire\PlannerPro\publish-test\PlannerPro.Api.exe
 C:\architect4hire\PlannerPro\publish-test\appsettings.Development.json
 C:\architect4hire\PlannerPro\publish-test\appsettings.json
-C:\architect4hire\PlannerPro\publish-test\wwwroot\chunk-Br1PgrtX.js
-C:\architect4hire\PlannerPro\publish-test\wwwroot\chunk-CaHy8kjL.js
-C:\architect4hire\PlannerPro\publish-test\wwwroot\chunk-CXZUIu8x.js
-C:\architect4hire\PlannerPro\publish-test\wwwroot\chunk-DFTUCpjr.js
-C:\architect4hire\PlannerPro\publish-test\wwwroot\favicon.ico
-C:\architect4hire\PlannerPro\publish-test\wwwroot\index.html
-C:\architect4hire\PlannerPro\publish-test\wwwroot\main-RYOIAXLJ.js
-C:\architect4hire\PlannerPro\publish-test\wwwroot\styles-BLP4Q7Y5.css
 C:\architect4hire\PlannerPro\publish-test\PlannerPro.Api.dll
 C:\architect4hire\PlannerPro\publish-test\PlannerPro.Api.runtimeconfig.json
 C:\architect4hire\PlannerPro\publish-test\PlannerPro.Api.pdb
