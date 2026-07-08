@@ -1,0 +1,12 @@
+C:\architect4hire\PlannerPro\PlannerPro.ServiceDefaults\bin\Debug\net10.0\PlannerPro.ServiceDefaults.deps.json
+C:\architect4hire\PlannerPro\PlannerPro.ServiceDefaults\bin\Debug\net10.0\PlannerPro.ServiceDefaults.dll
+C:\architect4hire\PlannerPro\PlannerPro.ServiceDefaults\bin\Debug\net10.0\PlannerPro.ServiceDefaults.pdb
+C:\architect4hire\PlannerPro\PlannerPro.ServiceDefaults\obj\Debug\net10.0\PlannerPro.ServiceDefaults.csproj.AssemblyReference.cache
+C:\architect4hire\PlannerPro\PlannerPro.ServiceDefaults\obj\Debug\net10.0\PlannerPro.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\architect4hire\PlannerPro\PlannerPro.ServiceDefaults\obj\Debug\net10.0\PlannerPro.ServiceDefaults.AssemblyInfoInputs.cache
+C:\architect4hire\PlannerPro\PlannerPro.ServiceDefaults\obj\Debug\net10.0\PlannerPro.ServiceDefaults.AssemblyInfo.cs
+C:\architect4hire\PlannerPro\PlannerPro.ServiceDefaults\obj\Debug\net10.0\PlannerPro.ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\architect4hire\PlannerPro\PlannerPro.ServiceDefaults\obj\Debug\net10.0\PlannerPro.ServiceDefaults.dll
+C:\architect4hire\PlannerPro\PlannerPro.ServiceDefaults\obj\Debug\net10.0\refint\PlannerPro.ServiceDefaults.dll
+C:\architect4hire\PlannerPro\PlannerPro.ServiceDefaults\obj\Debug\net10.0\PlannerPro.ServiceDefaults.pdb
+C:\architect4hire\PlannerPro\PlannerPro.ServiceDefaults\obj\Debug\net10.0\ref\PlannerPro.ServiceDefaults.dll

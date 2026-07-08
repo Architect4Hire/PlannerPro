@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet ef *)",
+      "Bash(dotnet build *)",
+      "Bash(aspire run *)",
+      "Bash(npx ng *)",
+      "Bash(curl -s -o /dev/null -w \"GET /        -> HTTP %{http_code}\\\\n\" http://localhost:4200/)",
+      "Bash(curl -s -o /dev/null -w \"GET /login   -> HTTP %{http_code}\\\\n\" http://localhost:4200/login)",
+      "Bash(curl -s -o /dev/null -w \"GET /board   -> HTTP %{http_code}\\\\n\" http://localhost:4200/board)",
+      "Bash(curl -s http://localhost:4200/)",
+      "Bash(curl -s -o /dev/null -w \"GET /api/sprints/current -> HTTP %{http_code}\\\\n\" http://localhost:4200/api/sprints/current)",
+      "Bash(npm init *)",
+      "Bash(npm i *)",
+      "Bash(node drive.mjs)",
+      "Bash(node shot.mjs)",
+      "Bash(node timeline.mjs)"
+    ]
+  }
+}

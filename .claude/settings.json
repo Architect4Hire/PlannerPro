@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dotnet new *)",
+      "Bash(dotnet workload *)",
+      "Bash(aspire new *)",
+      "Bash(npx -y @angular/cli@latest new PlannerPro.Web --style=scss --ssr=false --zoneless --routing --skip-git --package-manager=npm --defaults)",
+      "Bash(winget upgrade *)",
+      "Bash(winget list *)",
+      "Bash(winget search *)",
+      "Bash(winget install *)",
+      "Bash(npm --version)",
+      "Bash(dotnet build *)",
+      "Bash(aspire run *)",
+      "Bash(break)",
+      "Bash(curl -sk https://localhost:7265/health)",
+      "Bash(curl -sk https://localhost:7265/alive)",
+      "Bash(curl -sk https://localhost:7265/api/ping)",
+      "Bash(curl -s http://localhost:4200/ -o /dev/null -w \"HTTP %{http_code}, %{size_download} bytes\\\\n\")",
+      "Bash(curl -s http://localhost:4200/api/ping)",
+      "Bash(tail -5 \"C:\\\\Users\\\\chica\\\\.aspire\\\\logs\\\\cli_20260708T105831_aac90dd7.log\" 2>/dev/null | head -5; echo \"\\(leaving apphost running is fine; stopping the background run to free ports\\)\")",
+      "Read(//c/Users/chica/.aspire/logs/**)"
+    ]
+  }
+}
