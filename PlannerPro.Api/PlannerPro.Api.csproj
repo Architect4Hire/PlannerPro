@@ -32,7 +32,9 @@
 
   <Target Name="BuildAngularSpa" BeforeTargets="Build" Condition="'$(Configuration)' == 'Release'">
     <Message Importance="high" Text="Building Angular SPA for production…" />
-    <Exec WorkingDirectory="$(SpaRoot)" Command="npm ci" />
+    <!-- Clean install only on a fresh checkout (e.g. CI); locally reuse existing
+         node_modules so we don't fight file locks from the dev server. -->
+    <Exec WorkingDirectory="$(SpaRoot)" Command="npm ci" Condition="!Exists('$(SpaRoot)\node_modules')" />
     <Exec WorkingDirectory="$(SpaRoot)" Command="npm run build -- --configuration production" />
     <ItemGroup>
       <_SpaFiles Include="$(SpaDist)\**\*" />

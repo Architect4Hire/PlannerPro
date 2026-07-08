@@ -14,7 +14,12 @@
       "Bash(npm i *)",
       "Bash(node drive.mjs)",
       "Bash(node shot.mjs)",
-      "Bash(node timeline.mjs)"
+      "Bash(node timeline.mjs)",
+      "Bash(node verify-all.mjs)",
+      "Bash(export MSYS_NO_PATHCONV=1)",
+      "Bash(tasklist)",
+      "Bash(taskkill //F //IM esbuild.exe)",
+      "Bash(npm install *)"
     ]
   }
 }
